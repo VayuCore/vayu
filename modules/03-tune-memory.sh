@@ -336,7 +336,7 @@ EOF
 
     # 5. Tier 2: Fallback Disk Swap (Guarded by disk-space safety margin)
     local existing_disk_swap
-    existing_disk_swap=$(swapon --show=NAME,TYPE --noheadings 2>/dev/null | awk '$2 != "zram" {print $1}' | tr '\n' ' ' || true)
+    existing_disk_swap=$(swapon --show=NAME --noheadings 2>/dev/null | awk '$1 !~ /zram/ {print $1}' | tr '\n' ' ' || true)
 
     if [[ -n "${existing_disk_swap// }" ]]; then
         echo "  ✓ Existing disk swap detected (${existing_disk_swap% }) — leaving intact."
